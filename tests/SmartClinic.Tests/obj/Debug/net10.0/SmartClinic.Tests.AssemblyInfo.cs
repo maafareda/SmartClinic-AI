@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartClinic.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38b97aa944bd2d6f98519ddedfd6f28f9e8442c2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4ced845cdb1bc4dcaea7a1aa06b61200682eaa4")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartClinic.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartClinic.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
