@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartClinic.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cdf07a2793ee84dae8b505c9b1d80ea120d73c8d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+866711e2b06dd096f22067be656ece8b5cf4ec7a")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartClinic.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartClinic.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
