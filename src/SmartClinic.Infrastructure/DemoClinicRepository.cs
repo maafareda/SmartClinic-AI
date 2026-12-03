@@ -128,8 +128,8 @@ public sealed class DemoClinicRepository : IClinicRepository
             var overlaps = _appointments.Any(existing =>
                 existing.ClinicId == appointment.ClinicId &&
                 existing.DoctorId == appointment.DoctorId &&
-                existing.Status is AppointmentStatus.PendingPayment or AppointmentStatus.Confirmed
-                    or AppointmentStatus.CheckedIn or AppointmentStatus.Waiting or AppointmentStatus.InProgress &&
+                (existing.Status is AppointmentStatus.PendingPayment or AppointmentStatus.Confirmed
+                    or AppointmentStatus.CheckedIn or AppointmentStatus.Waiting or AppointmentStatus.InProgress) &&
                 existing.StartAt < appointment.EndAt && existing.EndAt > appointment.StartAt);
             if (overlaps)
             {

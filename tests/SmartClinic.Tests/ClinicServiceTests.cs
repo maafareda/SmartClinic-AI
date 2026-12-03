@@ -50,6 +50,25 @@ public sealed class ClinicServiceTests
     }
 
     [Fact]
+    public void AdjacentSlots_CanBothBeBooked()
+    {
+        var repository = new DemoClinicRepository();
+        var service = new ClinicService(repository);
+        var now = new DateTimeOffset(2026, 11, 18, 8, 0, 0, TimeSpan.Zero);
+        var date = new DateOnly(2026, 11, 19);
+        var slots = service.GetAvailableSlots(DemoIds.ClinicAtlas, DemoIds.DoctorAtlas, date, now).ToArray();
+
+        Assert.True(slots.Length >= 2);
+
+        var first = service.CreateAppointment(DemoIds.ClinicAtlas, new CreateAppointmentCommand(
+            "Premier", "Patient", "+212600000101", "fr", DemoIds.DoctorAtlas, slots[0].StartAt), now);
+        var second = service.CreateAppointment(DemoIds.ClinicAtlas, new CreateAppointmentCommand(
+            "Deuxieme", "Patient", "+212600000102", "fr", DemoIds.DoctorAtlas, slots[1].StartAt), now);
+
+        Assert.NotEqual(first.Appointment.Id, second.Appointment.Id);
+    }
+
+    [Fact]
     public void AppointmentActions_CannotBeAppliedAcrossClinicBoundary()
     {
         var service = new ClinicService(new DemoClinicRepository());
