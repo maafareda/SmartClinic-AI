@@ -361,6 +361,9 @@ byId("booking-form").addEventListener("submit", async (event) => {
     doctorId: form.get("doctorId"),
     startAt: form.get("startAt")
   };
+  const submit = byId("booking-submit");
+  submit.disabled = true;
+  submit.textContent = "Confirmation en cours…";
   try {
     const result = await api(`${clinicPath()}/appointments`, { method: "POST", body: JSON.stringify(command) });
     byId("booking-dialog").close();
@@ -372,6 +375,10 @@ byId("booking-form").addEventListener("submit", async (event) => {
   } catch (error) {
     toast(error.message, true);
     await loadSlots();
+  } finally {
+    submit.textContent = "Confirmer le rendez-vous ";
+    submit.insertAdjacentHTML("beforeend", "<span>→</span>");
+    submit.disabled = !byId("selected-slot").value;
   }
 });
 
